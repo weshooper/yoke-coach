@@ -4,7 +4,7 @@
 
 <head>
   <title>Apply to Yoke Coach</title>
-  <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; connect-src 'self'; default-src 'self'; font-src fonts.gstatic.com; form-action https://formspree.io; img-src 'self'; script-src 'self'; style-src 'self' fonts.googleapis.com fonts.gstatic.com 'unsafe-inline'; style-src-attr 'unsafe-inline'">
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; connect-src 'self' https://api.emailjs.com; default-src 'self'; font-src fonts.gstatic.com; form-action 'self'; img-src 'self'; script-src 'self'; style-src 'self' fonts.googleapis.com fonts.gstatic.com 'unsafe-inline'; style-src-attr 'unsafe-inline'">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <link rel="stylesheet" href="style.css">
@@ -18,7 +18,7 @@
 
     <p>To help you get started quickly (and focused on amazing results!), let me know a few details below.</p>
 
-    <form action="https://formspree.io/f/moqzqqjk" method="post">
+    <form id="apply-form">
       <p>
         <label>
           <span>Name:</span>
@@ -92,9 +92,31 @@
 
       <p>
         <button>Let’s chat!</button>
-        <input name="subject" type="hidden" value="Yoke Coach application">
       </p>
     </form>
+
+    <script>
+      document.getElementById('apply-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            service_id: 'service_blh420f',
+            template_id: 'template_c54tclh',
+            user_id: 'lnJ_0xZNTZeo5I_Jt',
+            template_params: Object.fromEntries(new FormData(e.target))
+          })
+        });
+
+        if (res.ok) {
+          window.location.href = '/apply-thanks';
+        } else {
+          alert('Something went wrong. Please try again.');
+        }
+      });
+    </script>
   </section>
 
   <footer>
